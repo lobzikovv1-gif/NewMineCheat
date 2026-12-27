@@ -1355,16 +1355,6 @@ jobs:
                   return Minecraft.getInstance().gameDirectory.toPath().resolve("helpermod").resolve("hands.properties");
               }
 
-              static void toggle() {
-                  enabled = !enabled;
-                  try {
-                      Files.createDirectories(dir());
-                      if (enabled) Files.deleteIfExists(dir().resolve("head.off"));
-                      else Files.write(dir().resolve("head.off"), new byte[0]);
-                  } catch (IOException ignored) {
-                  }
-              }
-
               static void load() {
                   if (loaded) return;
                   loaded = true;
@@ -1647,6 +1637,16 @@ jobs:
               private static final List<ResourceLocation> FRAMES = new ArrayList<>();
               private static final List<Integer> DELAYS = new ArrayList<>();
               private static int total = 0;
+
+              static void toggle() {
+                  enabled = !enabled;
+                  try {
+                      Files.createDirectories(dir());
+                      if (enabled) Files.deleteIfExists(dir().resolve("head.off"));
+                      else Files.write(dir().resolve("head.off"), new byte[0]);
+                  } catch (IOException ignored) {
+                  }
+              }
 
               private static Path dir() {
                   return Minecraft.getInstance().gameDirectory.toPath().resolve("helpermod");
